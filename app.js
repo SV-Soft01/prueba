@@ -99,6 +99,8 @@ function initFirebase() {
           body,
           icon: "https://api.iconify.design/mdi:bell-ring.svg?color=%23ffffff&width=192&height=192",
           badge: "https://api.iconify.design/mdi:bell.svg?color=%23ffffff&width=96&height=96",
+          tag: "msg-" + Date.now(),
+          renotify: true,
           data: payload.data || {}
         });
       }
@@ -209,4 +211,3 @@ enableBtn.addEventListener("click", enableNotifications);
 copyBtn.addEventListener("click", copyToken);
 
 window.addEventListener("load", init);
-
