@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FCM PWA" />
+  <link rel="apple-touch-icon" href="https://api.iconify.design/mdi:bell-ring.svg?color=%23ffffff&width=180&height=180" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+  <title>FCM PWA - Notificaciones Push</title>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="logo" aria-hidden="true">🔔</div>
+      <h1>Notificaciones Push</h1>
+      <p class="subtitle">PWA con Firebase Cloud Messaging</p>
+    </header>
+
+    <section class="card">
+      <div id="status" class="status status--idle">
+        <span class="status__dot"></span>
+        <span id="statusText">Esperando acción…</span>
+      </div>
+
+      <button id="enableBtn" class="btn btn--primary">
+        Activar notificaciones
+      </button>
+
+      <div id="tokenBox" class="token-box hidden">
+        <label class="token-label">Tu token FCM</label>
+        <textarea id="tokenArea" class="token-area" readonly rows="5"></textarea>
+        <button id="copyBtn" class="btn btn--ghost">Copiar token</button>
+      </div>
+    </section>
+
+    <section class="card info">
+      <h2>Instrucciones para iPhone</h2>
+      <ol>
+        <li>Requiere iOS 16.4 o superior.</li>
+        <li>Abre esta página en Safari.</li>
+        <li>Pulsa <strong>Compartir</strong> → <strong>Añadir a pantalla de inicio</strong>.</li>
+        <li>Abre la app desde el icono instalado.</li>
+        <li>Pulsa <strong>Activar notificaciones</strong>.</li>
+      </ol>
+    </section>
+
+    <footer class="footer">
+      <p id="installHint" class="hint"></p>
+    </footer>
+  </main>
+
+  <!-- Firebase CDN (compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
