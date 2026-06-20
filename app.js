@@ -91,8 +91,16 @@ function initFirebase() {
       console.log("[v0] Mensaje en primer plano:", payload);
       const title = (payload.notification && payload.notification.title) || "Notificación";
       const body = (payload.notification && payload.notification.body) || "";
-      if (Notification.permission === "granted") {
-        new Notification(title, { body });
+
+      // Usar el Service Worker para mostrar la notificación.
+      // new Notification() no funciona de forma fiable en móviles/PWA.
+      if (Notification.permission === "granted" && swRegistration) {
+        swRegistration.showNotification(title, {
+          body,
+          icon: "https://api.iconify.design/mdi:bell-ring.svg?color=%23ffffff&width=192&height=192",
+          badge: "https://api.iconify.design/mdi:bell.svg?color=%23ffffff&width=96&height=96",
+          data: payload.data || {}
+        });
       }
     });
 
@@ -201,3 +209,4 @@ enableBtn.addEventListener("click", enableNotifications);
 copyBtn.addEventListener("click", copyToken);
 
 window.addEventListener("load", init);
+
